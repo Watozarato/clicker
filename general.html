@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	</head>
+	<body>
+		<div>
+			<p text-align:"center">Добро пожаловать в Кликер "Сизиф"</p>
+			<p>Задача: накопить 1_000_000 монет. Удачи:)</p>
+			<p></p>
+			<hr></hr>
+			<p id="money" onclick="getGift()">0</p>
+		</div>
+		<button id="clickForMoney" style="height:30px; width:160px;" type="button" onclick="addMoney()">Получить деньги</button>
+		<p></p>
+		<p id="lvlPwr">Ваш текущий уровень усиления"</p>
+		<hr></hr>
+		<p><b>Особый магазин</b></p>
+		<p>Здесь вы можете купить особые возможности для ускорения</p>
+		<table border="1px">
+			<thead>
+				<tr>
+					<th scope="col">Особенность</th>
+					<th scope="col">Описание</th>
+					<th scope="col">Цена</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th>Сила клика</th>
+					<td><span id=levelForClick></span>Увеличивает кол-во добываемых монет за клик</td>
+					<td><button id="power" onclick="addPower()">Купить</button></td>
+				</tr>
+				<tr>
+					<th>Чернорабочий (и кожей тоже) Черныш</th>
+					<td id="infoMiner">Добывает золото с некоторой периодичностью (Как в старые добрые)</td>
+					<td><button id="buyMiner" onclick="buyMiner()">Купить</button></td>
+				</tr>
+				<tr>
+					<th>Допинг HANA_PECHENI</th>
+					<td id="infoProtein">Резко увеличивает вашу скорости добычи (лечение не входит в стоимость)</td>
+					<td><button id="buyProtein" onclick="buyProtein()">Купить</button></td>
+				</tr>
+				<tr>
+					<th>Просрочка (и продукты Ашана "Каждый день")</th>
+					<td id="infoMinerPower">Резко увеличивает скорость Черныша (Не волнуйтесь - в туалет не пустят)</td>
+					<td><button id="buyMinerPower" onclick="buyMinerPower()">Купить</button></td>
+				</tr>
+				<tr>
+				<tr>
+					<th>Легендарный болт троечника, лентяя (производство "Пофигизм")</th>
+					<td>Черныш кладет болт воли, вместо ударов киркой, быстрее добывая монеты</td>
+					<td><button id="buyMinerSpeed" onclick="buyMinerSpeed()">Купить</button></td>
+				</tr>
+					<th>Призыв коммунизма</th>
+					<td>Уменьшает инфляцию</td>
+					<td><button id="buyDiscount" onclick="buyDiscount()">Купить</button></td>
+				</tr>
+				</tr>
+					<th>Телепорт в штанах</th>
+					<td><span id="addMaxItems"></span>Увеливает макс.кол-во предметов</td>
+					<td><button id="upgradeMaxItems" onclick="upgradeMaxItems()">Купить</button></td>
+				</tr>
+				</tr>
+					<th>Расческа для языка</th>
+					<td><span id="infoUpgradePriceStarDust">Увеличивает прибыль от продажи Пивной пыли, а также эффективность Ахренологии</span></td>
+					<td><button id="upgradePriceStarDust" onclick="upgradeStarDustPrice()">Купить</button></td>
+				</tr>
+			</tbody>
+		</table>
+		<hr></hr>
+		<p><b>Основной магазин роскоши</b></p>
+		<p>Надоел долгий путь? Приобретите мощные усиления за скромные цены</p>
+		<table border="1px">
+			<tbody>
+				<tr>
+					<th>Усиление клика +50</th>
+					<td><button onclick="donate()">Купить за 79₽</button></td>
+				</tr>
+				<tr>
+					<th>Усиление клика +120</th>
+					<td><button onclick="donate()">Купить за 139₽</button></td>
+				</tr>
+				<tr>
+					<th>Усиление клика +250</th>
+					<td><button onclick="donate()">Купить за 249₽</button></td>
+				</tr>
+				<tr>
+					<th>Усиление клика +400</th>
+					<td><button onclick="donate()">Купить за 329₽</button></td>
+				</tr>
+				<tr>
+					<th>Запас Допинга на 20 секунд</th>
+					<td><button onclick="donate()">Купить за 179₽</button></td>
+				</tr>
+				<tr>
+					<th>Сундук ресурсов (6шт)</th>
+					<td><button onclick="donate()">Купить за 69₽</button></td>
+				</tr>
+				<tr>
+					<th>Сундук ресурсов (14шт)</th>
+					<td><button onclick="donate()">Купить за 119₽</button></td>
+				</tr>
+			</tbody>
+		</table>
+		<hr></hr>
+		<p><b>Подарки</b></p>
+		<p>Здесь вы можете получать каждые несколько секунд случайные подарки</>
+		<p></p>
+		<button id="getGift" onclick="getGift()"></button>
+		<p id="infoGift">Вы еще не получали подарков</p>
+		<hr></hr>
+		<p><b>Медицинские показатели</b></p>
+		<p id="chanceToDie">Риски попасть в больницу: 0%</p>
+		<hr></hr>
+		<p><b>Инвентарь</b></p>
+		<table border="1px">
+			<tbody>
+				<tr>
+					<td rowspan="7">Ресурсы<button onclick="alert('Используйте ресурсы, чтобы становиться сильнее.\nМакс.эффектов = 10 (1 ресурс = 1 эффект) (эффект ново-используемого предмета заменит эффект самого старого)')">?</button></td>
+				</tr>
+				<tr>
+					<td colspan="3" style="font-weight:bold;">Обычные ресурсы:</td>
+				</tr>
+				<tr>
+					<td>
+						<span>Пивная пыль</span>
+						<button onclick="alert(`Используется в крафте\nЗанимает особое место в инвентаре\n\nМожно продавать по цене: ${getSellPrice(upgradeStarDustPrice.priceStarDust).toFixed(2)}`)">?</button>
+						<hr>
+						<p style="margin-top:0px;"><span id="countStarDust">0</span>
+						<br><button style="margin-top:0px;" onclick="sellItem('starDust')">Продать</button>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3">(<span id="countItems">/30</span>) <span style="font-weight:bold;"><span style="color:blue;">Редкие </span>ресурсы:</span></td>
+				</tr>
+				<tr>
+					<td style="width:30%;">
+						<span style="color:blue;">Сердце дракона</span>
+						<button onclick="alert(`Сердце дракона повышает ваше здоровье на ${itemSettings.dragonHeart}%`)">?</button>
+						<hr>
+						<p style="margin-top:0px;"><span id="countDragonHearts"></span>
+						<br style="margin-top:0px;"><button onclick="eatItem('dragonHeart')">Сьесть</button>
+						<button style="margin-top:0px;" onclick="sellItem('dragonHeart')">Продать</button>
+					</td>
+					<td style="width:25%;">
+						<span style="color:blue;">Орлиный глаз</span>
+						<button onclick="alert(`Орлиный глаз повышает силу клика на ${itemSettings.igleEye}%`)">?</button>
+						<hr>
+						<p style="margin-top:0px;"><span id="countEyesIgle"></span>
+						<br style="margin-top:0px;"><button onclick="eatItem('igleEye')">Выпить</button>
+						<button style="margin-top:0px;">Продать</button>
+					</td>
+					<td style="width:25%;">
+						<span style="color:blue;">Змеиная жопа</span><button onclick="alert(`Змеиная жопа повышает добычу Черныша на ${itemSettings.sneakFood}%`)">?</button>
+						<hr>
+						<p style="margin-top:0px;"><span id="countPronosnoe"></span>
+						<br style="margin-top:0px;"><button onclick="eatItem('sneakFood')">Втереть</button>
+						<button style="margin-top:0px;">Продать</button>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3"><b><span style="color:purple;">Эпические</span> ресурсы</b>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<span style="color:purple;">Яйца львицы</span>
+						<button onclick="alert(`Яйца львицы повышает здоровье на ${itemSettings.eggsLion}%`)">?</button>
+						<hr>
+						<p style="margin-top:0px;"><span id="countEggsLion"></span>
+						<br style="margin-top:0px;"><button onclick="eatItem('eggsLion')">Нарезать</button>
+						<button style="margin-top:0px;">Продать</button>
+					</td>
+					<td>
+						<span style="color:purple;">Печень червя</span>
+						<button onclick="alert(`Печень червя повышает силу клика на ${itemSettings.pechenChervya}%`)">?</button>
+						<hr>
+						<p style="margin-top:0px;"><span id="countPechenChervya"></span>
+						<br style="margin-top:0px;"><button onclick="eatItem('pechenChervya')">Зажарить</button>
+						<button style="margin-top:0px;">Продать</button>
+					</td>
+					<td>
+						<span style="color:purple;">Букет крапивы</span>
+						<button onclick="alert(`Букет крапивы повышает добычу Черныша на ${itemSettings.buketCrapivs}%`)">?</button>
+						<hr>
+						<p style="margin-top:0px;"><span id="countBuketCrapivs"></span>
+						<br style="margin-top:0px;"><button onclick="eatItem('buketCrapivs')">Нюхать</button>
+						<button style="margin-top:0px;">Продать</button>
+					</td>
+				</tr>
+				<tr>
+					<th colspan="4">Ваше снаряжение</th>
+				</tr>
+				<tr>
+					<th>Меч<button onclick="alert('Меч повышает шанс на выпадение ресурсов')">?</button></th>
+					<td id="infoSword">Не обладаете</td>
+					<td><button id="upgradeSword" onclick="upgradeSword()">Прокачать</button></td>
+					<td><button id="repairSword" onclick="repairSword()">Починить</button></td>
+				</tr>
+				<tr>
+					<th>Кираса<button onclick="alert('Кираса снижает получаемый урон')">?</button></th>
+					<td id="infoChestplate">Не обладаете</td>
+					<td><button id="upgradeChestplate" onclick="upgradeChestplate()">Прокачать</button></td>
+					<td><button id="repairChestplate" onclick="repairChestplate()">Починить</button></td>
+				</tr>
+			</tbody>
+		</table>
+		<hr></hr>
+		<p><b>Поиск ценностей</b></p>
+		<div>
+			<p>• Ахренология - основной способ добычи пивной пыли
+			<p><button style="width:150px; height: 40px;" onclick="getDust()"><b>Поахреневать</b></button>
+			<p>Результаты ахренологии: <span id="mineDustResults"></span></p>
+		</div>
+		<p>
+		<div>
+			<p>• Охота - основной способ добычи <span style="color:blue;">редких</span> ресурсов.<br>Уровень сложности определяет шанс выпадения предмета и урон вашему здоровью</p>
+			<button style="width:150px; height: 40px;" onclick="getHunt()"><b>Поохотиться</b></button>
+			<p><span id="huntResults">Результаты охоты:</span>
+		</div>
+		<hr></hr>
+		<p><b>Статистика</b></p>
+		<p style="margin-top:0px; margin-bottop:0px;">Информация о различных ваших достижениях в кликере.
+		<br>Также за некоторые активности вы можете получать дополнительные бонусы</br></p>
+		<p id="countClicks">Общее число кликов: 0</p>
+		<progress id="progressClicks" style="width:100%;" max="100" value="0"></progress>
+		<p id="countGold">Общее число собранных монет: 0</p>
+		<progress id="progressAllGold" style="width:100%;" max=100 value=0></progress>
+		<hr></hr>
+		<p><b>Крафт</b></p>
+		<table border="1px" style="width:100%;">
+			<tbody>
+				<tr>
+					<td id="craftEggsLion">
+						Крафт <span style="color:purple;"><b>Яйца львицы</b></span>
+						<br>Рецепт:
+						<br>• 300 пивной пыли
+						<br>• 2 сердца дракона
+						<br>• Орлиный глаз
+						<br><div style="text-align:center;"><button onclick="craftItem('eggsLion', {starDust:300, dragonHeart: 2, igleEye: 1})"><b>Скрафтить</b></button></div>
+					</td>
+				</tr>
+				<tr>
+					<td id="craftPechenCervya">
+						Крафт <span style="color:purple;"><b>Печень червя</b></span>
+						<br>Рецепт:
+						<br>• 300 пивной пыли
+						<br>• 2 орлиного глаза
+						<br>• 1 змеиная жопа
+						<br><div style="text-align:center;"><button onclick="craftItem('pechenChervya', {starDust:300, igleEye: 2, sneakFood: 1})"><b>Скрафтить</b></button></div>
+					</td>
+				</tr>
+				<tr>
+					<td id="craftBuketCrapivs">
+						Крафт <span style="color:purple;"><b>Букет крапивы</b></span>
+						<br>Рецепт:
+						<br>• 300 пивной пыли
+						<br>• 2 змеиных жопы
+						<br>• 1 сердца дракона
+						<br><div style="text-align:center;"><button onclick="craftItem('buketCrapivs', {starDust:300, dragonHeart: 1, sneakFood: 2})"><b>Скрафтить</b></button></div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<button id="fastGetGift" onclick="getGift()" style="position:fixed; top:10px; left: calc(99% - 75px); width:70px">Вас ждет подарок</button>
+	</body>
+	<script>
+		var needs = 1000000
+		var money = 0
+		var countClicks = 0
+		var forClick = 0
+		var moneyTablo = document.getElementById("money")
+		var power = document.getElementById("power")
+		var levelPower = document.getElementById("lvlPwr")
+		var price = 5
+		var specProcent = 100/needs
+		document.getElementById("clickForMoney").innerText = "Получить деньги"
+		function addMoney(procent=1*(buyProtein.time>0?4:1), clickedByPlayer=true) {
+			var result = (needs-money)/100*(((1+forClick+getAchivmentForClicks.forClicks)*((player.buffs.addForClick+100)/100))*specProcent*procent)
+			money += result
+			countClicks++
+			moneyTablo.innerText=`Денег: ${money}`
+			if (clickedByPlayer) getAchivmentForClicks(1)
+			getAchivmentForAllGold(result)
+			return result
+		}
+		function addPower(number=1) {
+			if (money>=price && forClick<addPower.maxLevel) {
+				money -= price
+				forClick++
+				addPower.updatePrice()
+			}
+			if (forClick>=addPower.maxLevel) {
+				power.innerText=`Вы прокачали свой заработок на максимум`
+			}
+			moneyTablo.innerText=`Денег: ${money}`
+		}
+		addPower.updatePrice = function() {
+			if (forClick<addPower.maxLevel) {
+				price = (forClick*5)+Math.round((forClick*10)*((forClick-buyDiscount.power)/(addPower.maxLevel)*100))
+				if (price>980000) price = (980000-(980000/100*buyDiscount.power))
+				levelPower.innerText=`Ваша текущая сила клика: ${1+forClick+getAchivmentForClicks.forClicks}`
+				power.innerText=`Улучшить заработок за: ${price}`
+				addPower.tabloForClick.innerText = `Уровень: ${forClick}/${addPower.maxLevel}\n`
+			}
+			if (forClick>=addPower.maxLevel) {
+				power.innerText=`Вы прокачали свой заработок на максимум`
+			}
+		}
+		addPower.tabloForClick = document.getElementById("levelForClick")
+		addPower.maxLevel = 400
+		addPower.maxWithProtein = 500
+		levelPower.innerText=`Ваша текущая сила клика: ${1+forClick+(getAchivmentForClicks.forClicks||0)}`
+		power.innerText=`Улучшить заработок за: ${price}`
+		moneyTablo.innerText=`Денег: ${money}`
+		function buyMiner() {
+			if (money>=buyMiner.price && buyMiner.power<buyMiner.maxPower) {
+				money -= buyMiner.price
+				moneyTablo.innerText=`Денег: ${money}`
+				if (buyMiner.power===0) {
+					buyMiner.power= 40
+					startMiner()
+					document.getElementById("clickForMoney").innerText = "Ударить черныша"
+				} else {
+					if (buyMiner.power<buyMiner.maxPower) {
+						buyMiner.power += 10
+					}
+				}
+				buyMiner.updatePrice()
+				if (buyMiner.power<buyMiner.maxPower) {
+					shopMiner.innerText=`Улучшить за: ${buyMiner.price}`
+				} else shopMiner.innerText="Макс.уровень"
+			}
+		}
+		buyMiner.updatePrice = function() {
+			if (buyMiner.power<buyMiner.maxPower) {
+				buyMiner.price = Math.floor(1200+9800*(((buyMiner.power-10)/buyMiner.maxPower*100)/100))
+			}
+			if (buyMiner.power>=buyMiner.maxPower) {
+				shopMiner.innerText="Макс.уровень"
+			}
+			infoMiner.innerText=`Уровень шахтера: ${(buyMiner.power-30)/10}/${(buyMiner.maxPower-30)/10}\nВ общем добыто: ${buyMiner.getted.toFixed(2)}`
+		}
+		buyMiner.maxPower = 120
+		buyMiner.price=1200
+		buyMiner.power=0
+		buyMiner.getted=0
+		var shopMiner = document.getElementById("buyMiner")
+		shopMiner.innerText=`Купить за: ${buyMiner.price}`
+		var infoMiner = document.getElementById("infoMiner")
+		async function startMiner() {
+			var suka;
+			while (true) {
+				suka = new Promise((resolve)=>{
+					setTimeout(()=>resolve(), Math.ceil( buyMinerPower.time>0?(120-120/100*buyMinerSpeed.power):(2000-2000/100*buyMinerSpeed.power)))
+				})
+				buyMiner.getted += addMoney((buyMiner.power/100*((buyMinerPower.time>0?3:1)*((player.buffs.addMinerPower+getAchivmentForAllGold.bonus+100)/100))), false)
+				infoMiner.innerText=`Уровень шахтера: ${(buyMiner.power-30)/10}/${(buyMiner.maxPower-30)/10}\nВ общем добыто: ${buyMiner.getted.toFixed(2)}`
+				await suka
+			}
+		}
+		function donate() {
+			alert("Верни маме карточку")
+		}
+		function buyProtein() {
+			if (money>=buyProtein.price) {
+				buyProtein.time += 6
+				player.health -= 9+Math.ceil(Math.random()*20)
+				if (addPower.maxLevel<addPower.maxWithProtein) {
+					addPower.maxLevel += 5
+					power.innerText=`Улучшить заработок за: ${price}`
+				}
+				addPower.updatePrice()
+				money -= buyProtein.price
+				moneyTablo.innerText=`Денег: ${money}`
+			}
+			updateHealth()
+		}
+		buyProtein.price=(1*30)
+		buyProtein.time=0
+		buyProtein.button = document.getElementById("buyProtein")
+		buyProtein.tablo = document.getElementById("infoProtein")
+		setInterval(()=>{
+			if (buyProtein.time>0.0) {
+				buyProtein.time -= 0.1
+				buyProtein.price= (1+forClick)*(40-buyDiscount.power)
+				if (buyProtein.price>900000) buyProtein.price = (900000-(900000/100*buyDiscount.power))
+				buyProtein.button.innerText=`Продлить за ${buyProtein.price}`
+				buyProtein.tablo.innerText=`Эффект продлится еще ${buyProtein.time.toFixed(2)}`
+			} else {
+				buyProtein.price = (1+forClick)*(90-buyDiscount.power)
+				if (buyProtein.price>900000) buyProtein.price = (900000-(900000/100*buyDiscount.power))
+				buyProtein.button.innerText=`Купить за ${buyProtein.price}`
+				buyProtein.tablo.innerText = "Резко увеличивает вашу скорости добычи (лечение не входит в стоимость)"
+			}
+			if (buyMiner.power) {
+				if (buyMinerPower.time>0.0) {
+					buyMinerPower.time -= 0.1
+					buyMinerPower.price= Math.floor((forClick+(buyMiner.power/100*50))*(25-buyDiscount.power))
+					if (buyMinerPower.price>900000) buyMinerPower.price = (900000-(900000/100*buyDiscount.power))
+					buyMinerPower.button.innerText=`Продолжить диету Черныша за ${buyMinerPower.price}`
+					buyMinerPower.tablo.innerText=`Время упорства Черныша: ${buyMinerPower.time.toFixed(2)}`
+				} else {
+					buyMinerPower.price= Math.floor((forClick+(buyMiner.power/100*50))*(30-buyDiscount.power))
+					if (buyMinerPower.price>900000) buyMinerPower.price = (900000-(900000/100*buyDiscount.power))
+					buyMinerPower.button.innerText=`Купить за ${buyMinerPower.price}`
+					buyMinerPower.tablo.innerText=`Резко увеличивает скорость Черныша (Не волнуйтесь - в туалет не пустят)`
+				}
+			} else {
+				buyMinerPower.button.innerText=`Купите Черныша`
+			}
+			if (getGift.cooldown>0) {
+				getGift.cooldown -= 1
+				getGift.button.innerText = `Следующий подарок через: ${Math.ceil(getGift.cooldown/10)}`
+			} else {
+				document.getElementById("fastGetGift").hidden=false
+				getGift.button.innerText = "Подарок готов, нажмите, чтобы получить"
+			}
+		},100);
+		function buyMinerPower() {
+			if (money>=buyMinerPower.price && buyMiner.power) {
+				buyMinerPower.time += 10
+				money -= buyMinerPower.price
+				moneyTablo.innerText=`Денег: ${money}`
+			}
+		}
+		buyMinerPower.time = 0
+		buyMinerPower.button = document.getElementById("buyMinerPower")
+		buyMinerPower.tablo = document.getElementById("infoMinerPower")
+		function getGift() {
+			if (getGift.cooldown===0) {
+				switch (Math.floor(Math.random()*12)) {
+					case 1:
+						var result = Math.ceil(10+Math.random()*20)
+						player.items.starDust+=result
+						getGift.tablo.innerText = `Последний ваш подарок: пивная пыль (${result.toFixed(2)})`
+						getDust.updateCount()
+						break;
+					case 4:
+					case 8:
+						var result = 0
+						for (let i=0; i<70; i++) {
+							result += addMoney(1,false)
+						}
+						getGift.tablo.innerText = `Последний ваш подарок: куча money (${result.toFixed(2)})`
+						break;
+					case 2:
+						buyProtein.time += 4
+						getGift.tablo.innerText = "Последний ваш подарок: порция допинга"
+						break;
+					default: 
+						var result = 0
+						for (let i=0; i<25; i++) {
+							result += addMoney(1,false)
+						}
+						getGift.tablo.innerText = `Последний ваш подарок: money (${result.toFixed(2)})`
+						break;
+				}
+				getGift.cooldown = 250
+				document.getElementById("fastGetGift").hidden=true
+			}
+		}
+		getGift.cooldown = 0
+		getGift.tablo = document.getElementById("infoGift")
+		getGift.button = document.getElementById("getGift")
+		getGift.button.innerText = "Подарок готов, нажмите, чтобы получить"
+		function buyDiscount() {
+			if (money>=buyDiscount.price && buyDiscount.power<2) {
+				money -= buyDiscount.price
+				buyDiscount.power += 1
+				moneyTablo.innerText=`Денег: ${money}`
+				buyDiscount.price=500000
+				buyDiscount.tablo.innerText = `Купить за ${buyDiscount.price}`
+			}
+			if (buyDiscount.power===2) {
+				buyDiscount.tablo.innerText = "Куплено"
+			}
+		}
+		buyDiscount.power=0
+		buyDiscount.price=200000
+		buyDiscount.tablo = document.getElementById("buyDiscount")
+		buyDiscount.tablo.innerText = `Купить за ${buyDiscount.price}`
+		function buyMinerSpeed() {
+			if (money>=buyMinerSpeed.price && buyMinerSpeed.power===0) {
+				money -= buyMinerSpeed.price
+				buyMinerSpeed.tablo.innerText = "Куплено"
+				buyMinerSpeed.power = 20
+				moneyTablo.innerText=`Денег: ${money}`
+			}
+		}
+		buyMinerSpeed.power=0
+		buyMinerSpeed.price=30000
+		buyMinerSpeed.tablo = document.getElementById("buyMinerSpeed")
+		buyMinerSpeed.tablo.innerText = `Купить за ${buyMinerSpeed.price}`
+		function getAchivmentForClicks(number) {
+			var tabloObject = getAchivmentForClicks.tabloObject
+			tabloObject.value+=number
+			tabloObject.currentCount+=1
+			getAchivmentForClicks.clicksInfo.innerText = `Общее число кликов: ${Math.floor(tabloObject.currentCount)}`
+			if (tabloObject.value>=tabloObject.max && tabloObject.max!==1) {
+				getAchivmentForClicks.forClicks+=Math.floor(tabloObject.max/100)
+				tabloObject.value = 0
+				tabloObject.max+=200
+				addPower.updatePrice()
+			}
+			if (getAchivmentForClicks.forClicks>=getAchivmentForClicks.maxClicks) {
+				tabloObject.value = 1
+				tabloObject.max = 1
+				getAchivmentForClicks.forClicks = getAchivmentForClicks.maxClicks
+			}
+		}
+		getAchivmentForClicks.forClicks = 0
+		getAchivmentForClicks.maxClicks = 25
+		getAchivmentForClicks.tabloObject=document.getElementById("progressClicks")
+		getAchivmentForClicks.tabloObject.currentCount=0
+		getAchivmentForClicks.clicksInfo =document.getElementById("countClicks")
+		function getHunt() {
+			if (forClick>=getHunt.minForClick) {
+				getAchivmentForClicks(1.1)
+				var decreaseHealth = (5+Math.floor(Math.random()*10))*(-1)
+				changeHealth(decreaseHealth)
+				updateHealth()
+				getHunt.bonusChance+=0.7
+				var chance = Math.floor(getHunt.bonusChance+(player.equip.sword.value/10)+3+Math.random()*100)
+				if (player.equip.sword.max>0) {
+					player.equip.sword.value-=Math.floor(Math.random()*10)
+					if (player.equip.sword.value<0) player.equip.sword.value=0
+					upgradeSword.tabloObject.innerText = `${player.equip.sword.value}/${player.equip.sword.max}`
+					repairSword.updatePrice()
+				}
+				if (chance>=100) {
+					var gettedItem = ""
+					getHunt.bonusChance = 0
+					if (player.countItems<player.maxItems) {
+						player.countItems++
+						switch (1+Math.floor(Math.random()*3)) {
+							case 1:
+								player.items.dragonHeart++
+								gettedItem = "Сердце дракона"
+								break;
+							case 2:
+								player.items.igleEye++
+								gettedItem = "Орлиный глаз"
+								break;
+							case 3:
+								player.items.sneakFood++
+								gettedItem = "Змеиная жопа"
+								break;
+						}
+					}
+					updateCountItems()
+					updateInventory()
+				} else {
+					player.items.starDust+=Math.ceil(Math.random()*2)
+					getDust.updateCount()
+				}
+				getHunt.tabloObject.innerText = `Результаты охоты:\n• Потеряно здоровья: ${decreaseHealth*(-1)}${gettedItem?`\n• Получен предмет: ${gettedItem}`:""}`
+			} else {
+				alert(`Для охоты необходимо улучшение \"Сила клика\" ${getHunt.minForClick} уровня и более`)
+			}
+		}
+		getHunt.minForClick = 14
+		getHunt.difficulty = "easy"
+		getHunt.bonusChance=0
+		getHunt.tabloObject = document.getElementById("huntResults")
+		var player = {
+			maxHealth: 100, health:100, startMaxHealth: 100,
+			maxItems: 10,
+			countItems: 0,
+			items:{dragonHeart:0, igleEye:0, sneakFood:0, starDust:0, pechenChervya: 0, eggsLion: 0, buketCrapivs: 0},
+			equip: {sword: {value:0, max:0}, chestplate: {value:0, max:0}},
+			buffs: {addMaxHealth:0, addForClick:0, addMinerPower:0}
+		}
+		var itemSettings = {
+			dragonHeart: 6,
+			igleEye: 4,
+			sneakFood: 4,
+			pechenChervya: 9,
+			eggsLion: 11,
+			buketCrapivs: 7,
+			starDustMax: 999,
+			starDustPrice: 1
+		}
+		
+		function updateInventory() {
+			updateInventory.objectDragonHearts.innerText=player.items.dragonHeart
+			updateInventory.objectEyesIgle.innerText=player.items.igleEye
+			updateInventory.objectPronosnoe.innerText=player.items.sneakFood
+			updateInventory.objectEggsLion.innerText=player.items.eggsLion
+			updateInventory.objectPechenChervya.innerText=player.items.pechenChervya
+			updateInventory.objectBuketCrapivs.innerText=player.items.buketCrapivs
+			getDust.tabloObject.innerText = String(player.items.starDust)
+		}
+		updateInventory.objectDragonHearts = document.getElementById("countDragonHearts")
+		updateInventory.objectEyesIgle = document.getElementById("countEyesIgle")
+		updateInventory.objectPronosnoe = document.getElementById("countPronosnoe")
+		updateInventory.objectEggsLion = document.getElementById("countEggsLion")
+		updateInventory.objectPechenChervya = document.getElementById("countPechenChervya")
+		updateInventory.objectBuketCrapivs = document.getElementById("countBuketCrapivs")
+		function updateCountItems() {
+			var count = player.items.dragonHeart+player.items.igleEye+player.items.sneakFood
+			updateCountItems.tabloObject.innerText = `${count}/${player.maxItems}`
+		}
+		updateCountItems.tabloObject = document.getElementById("countItems")
+		var listUsedFoods = new Array(10)
+		function updateHealth() {
+			updateHealth.tabloObject.innerText = `Здоровье: ${player.health}/${player.maxHealth}\nВаши баффы:\n• Доп.здоровье: ${player.buffs.addMaxHealth}\n• Усиление клика: ${player.buffs.addForClick}\n• Усиление шахтера: ${player.buffs.addMinerPower}\nВаши риски попасть в больницу: ${Math.ceil((player.maxHealth-player.health)/player.maxHealth*100)}`
+		}
+		function changeHealth(number) {
+			player.health+=number
+			if (player.health<=0) {
+				money = 0
+				buyProtein.time = 0
+				moneyTablo.innerText=`Денег: ${money}`
+				player.health = player.maxHealth
+				var addingString = ""
+				if (forClick>=1) {
+					var nowClick = 1+forClick
+					var decreaseForClick = (1+Math.floor(forClick/100*2))
+					forClick -= decreaseForClick
+					addPower.updatePrice()
+					addingString = `\nСила клика уменьшена на (${nowClick} > ${nowClick-decreaseForClick})`
+					if (forClick<1) forClick = 1
+					addingString = ""
+				}
+				alert(`Вы попали в больницу.\n${addingString}\nБюджет сброшен!`)
+			}
+		}
+		updateHealth.tabloObject = document.getElementById("chanceToDie")
+		updateHealth()
+		setInterval(()=>{
+			if (player.health<player.maxHealth) {
+				changeHealth(Math.floor(2+Math.random()*3))
+				var chance = (Math.floor(Math.random()*100+((player.maxHealth-player.health)/player.maxHealth*100)))
+				if (chance>100) {
+					player.health = 0
+					changeHealth(0)
+				}
+				if (player.health>player.maxHealth) {
+					player.health = player.maxHealth
+				}
+				updateHealth()
+			}
+		},2000)
+		function upgradeSword() {
+			if (money>=upgradeSword.price && player.equip.sword.max<upgradeSword.maxPower) {
+				money -= upgradeSword.price
+				if (player.equip.sword.max===0) {
+					player.equip.sword.max = 150
+					player.equip.sword.value = 150
+					upgradeSword.price = Math.floor(2000+12000*(((player.equip.sword.value-120)/upgradeSword.maxPower*100)/100))
+					upgradeSword.tabloObject.innerText = `${player.equip.sword.value}/${player.equip.sword.max}`
+					upgradeSword.buttonObject.innerText = `Улучшить меч за ${upgradeSword.price}`
+				} else if (player.equip.sword.max<upgradeSword.maxPower) {
+					player.equip.sword.max += 50
+					player.equip.sword.value = player.equip.sword.max
+					upgradeSword.price = Math.floor(2000+18000*(((player.equip.sword.max-120)/upgradeSword.maxPower*100)/100))
+					upgradeSword.tabloObject.innerText = `${player.equip.sword.value}/${player.equip.sword.max}`
+					upgradeSword.buttonObject.innerText = `Улучшить меч за ${upgradeSword.price}`
+				}
+				if (player.equip.sword.max>=upgradeSword.maxPower) {
+					upgradeSword.buttonObject.innerText = "Меч улучшен до максимума"
+				}
+			}
+			moneyTablo.innerText=`Денег: ${money}`
+		}
+		upgradeSword.price = 2000
+		upgradeSword.maxPower = 400
+		upgradeSword.tabloObject = document.getElementById("infoSword")
+		upgradeSword.buttonObject = document.getElementById("upgradeSword")
+		upgradeSword.buttonObject.innerText = `Купить меч за ${upgradeSword.price}`
+		function repairSword() {
+			if (money>=repairSword.price) {
+				money -= repairSword.price
+				player.equip.sword.value = player.equip.sword.max
+				repairSword.buttonObject.innerText = "Меч идеален"
+			}
+			repairSword.updatePrice()
+		}
+		repairSword.price = 0
+		repairSword.updatePrice = function() {
+			repairSword.price = (player.equip.sword.max-player.equip.sword.value)*5
+			if (repairSword.price===0) {
+				repairSword.buttonObject.innerText = "Меч идеален"
+			} else repairSword.buttonObject.innerText = `Починить за ${repairSword.price}`
+			if (player.equip.sword.max>0) upgradeSword.tabloObject.innerText = `${player.equip.sword.value}/${player.equip.sword.max}`
+		}
+		repairSword.buttonObject = document.getElementById("repairSword")
+		repairSword.updatePrice()
+		function eatItem(string) {
+			var inventory = player.items
+			var condition = false
+			switch (string) {
+				case "dragonHeart":
+					if (inventory.dragonHeart>0) {
+						inventory.dragonHeart-=1
+						condition = true
+						player.countItems--
+						if (eatenItems[eatenItems.changeItemIndex]!=="dragonHeart") {
+							eatenItems[eatenItems.changeItemIndex] = "dragonHeart"
+							player.health+=itemSettings.dragonHeart
+						}
+					}
+					break;
+				case "igleEye":
+					if (inventory.igleEye>0) {
+						inventory.igleEye-=1
+						condition = true
+						player.countItems--
+						if (eatenItems[eatenItems.changeItemIndex]!=="igleEye") {
+							eatenItems[eatenItems.changeItemIndex] = "igleEye"
+						}
+					}
+					break;
+				case "sneakFood":
+					if (inventory.sneakFood>0) {
+						inventory.sneakFood -= 1
+						condition = true
+						player.countItems--
+						if (eatenItems[eatenItems.changeItemIndex]!=="sneakFood") {
+							eatenItems[eatenItems.changeItemIndex] = "sneakFood"
+						}
+					}
+					break;
+				case "eggsLion":
+					if (inventory.eggsLion>0) {
+						inventory.eggsLion -= 1
+						condition = true
+						player.countItems--
+						if (eatenItems[eatenItems.changeItemIndex]!=="eggsLion") {
+							eatenItems[eatenItems.changeItemIndex] = "eggsLion"
+						}
+					}
+					break;
+				case "pechenChervya":
+					if (inventory.pechenChervya>0) {
+						inventory.pechenChervya -= 1
+						condition = true
+						player.countItems--
+						if (eatenItems[eatenItems.changeItemIndex]!=="pechenChervya") {
+							eatenItems[eatenItems.changeItemIndex] = "pechenChervya"
+							player.health+=itemSettings.pechenChervya
+						}
+					}
+					break;
+				case "buketCrapivs":
+					if (inventory.buketCrapivs>0) {
+						inventory.buketCrapivs -= 1
+						condition = true
+						player.countItems--
+						if (eatenItems[eatenItems.changeItemIndex]!=="buketCrapivs") {
+							eatenItems[eatenItems.changeItemIndex] = "buketCrapivs"
+						}
+					}
+					break;
+				default: break;
+			}
+			if (condition) {
+				if ((eatenItems.changeItemIndex+1)<10) {
+					eatenItems.changeItemIndex++
+				} else eatenItems.changeItemIndex = 0
+			}
+			updateCountItems()
+			updateBuffsEatenItems()
+			updateInventory()
+			updateHealth()
+		}
+		var eatenItems = new Array(10).fill("")
+		eatenItems.changeItemIndex = 0
+		function updateBuffsEatenItems() {
+			player.buffs.addForClick = 0
+			player.buffs.addMaxHealth = 0
+			player.buffs.addMinerPower = 0
+			var maxHealth = player.startMaxHealth
+			for (var i=0; i<eatenItems.length; i++) {
+				switch (eatenItems[i]) {
+					case "dragonHeart":
+						maxHealth += itemSettings.dragonHeart
+						break;
+					case "igleEye":
+						player.buffs.addForClick += itemSettings.igleEye
+						break;
+					case "sneakFood":
+						player.buffs.addMinerPower += itemSettings.sneakFood
+						break;
+					case "pechenChervya": 
+						maxHealth += itemSettings.pechenChervya
+						break;
+					case "eggsLion": 
+						player.buffs.addForClick += itemSettings.eggsLion
+						break;
+					case "buketCrapivs":
+						player.buffs.addMinerPower += itemSettings.buketCrapivs
+						break;
+					default: break;
+				}
+			}
+			player.maxHealth = maxHealth
+			player.buffs.addMaxHealth = maxHealth-player.startMaxHealth
+			if (player.health>player.maxHealth) player.health = player.maxHealth;
+		}
+		function upgradeMaxItems() {
+			if (money>=upgradeMaxItems.price && player.maxItems<upgradeMaxItems.max) {
+				money -= upgradeMaxItems.price
+				moneyTablo.innerText=`Денег: ${money}`
+				player.maxItems+=2
+				upgradeMaxItems.updatePrice()
+				updateCountItems()
+				upgradeMaxItems.tabloObject.innerText = `Уровень: ${(player.maxItems-10)/2}/${(upgradeMaxItems.max-10)/2}\n`
+			}
+		}
+		upgradeMaxItems.updatePrice = function() {
+			if (player.maxItems<upgradeMaxItems.max) {
+				upgradeMaxItems.price = Math.floor(400+900*(((player.maxItems-10)/upgradeMaxItems.max*100)/100))
+				upgradeMaxItems.buttonObject.innerText = `Улучшить за ${upgradeMaxItems.price}`
+			}
+			if (player.maxItems>=upgradeMaxItems.max) {
+				upgradeMaxItems.buttonObject.innerText = "Макс.уровень"
+			}
+		}
+		upgradeMaxItems.max = 30
+		upgradeMaxItems.price = 400
+		upgradeMaxItems.buttonObject = document.getElementById("upgradeMaxItems")
+		upgradeMaxItems.tabloObject = document.getElementById("addMaxItems")
+		upgradeMaxItems.updatePrice();
+		function getSomeMoney(number) {
+			var result = (needs-money)/100*number*specProcent
+			money += result
+			moneyTablo.innerText=`Денег: ${money}`
+			getAchivmentForAllGold(result)
+			return result
+		}
+		function getSellPrice(number) {
+			var result = (needs-money)/100*number*specProcent
+			return result
+		}
+		function upgradeChestplate() {
+			if (money>=upgradeChestplate.price && player.equip.chestplate.max<upgradeChestplate.maxPower) {
+				money -= upgradeChestplate.price
+				if (player.equip.chestplate.max===0) {
+					player.equip.chestplate.max = 100
+					player.equip.chestplate.value = 100
+					upgradeChestplate.price = Math.floor(3000+17000*(((player.equip.chestplate.value-80)/upgradeChestplate.maxPower*100)/100))
+					upgradeChestplate.tabloObject.innerText = `${player.equip.chestplate.value}/${player.equip.chestplate.max}`
+					upgradeChestplate.buttonObject.innerText = `Улучшить кирасу за ${upgradeChestplate.price}`
+				} else if (player.equip.chestplate.max<upgradeChestplate.maxPower) {
+					player.equip.chestplate.max += 50
+					player.equip.chestplate.value = player.equip.chestplate.max
+					upgradeChestplate.price = Math.floor(3000+17000*(((player.equip.chestplate.max-80)/upgradeChestplate.maxPower*100)/100))
+					upgradeChestplate.tabloObject.innerText = `${player.equip.chestplate.value}/${player.equip.chestplate.max}`
+					upgradeChestplate.buttonObject.innerText = `Улучшить кирасу за ${upgradeChestplate.price}`
+				}
+				if (player.equip.chestplate.max>=upgradeChestplate.maxPower) {
+					upgradeChestplate.buttonObject.innerText = "Кираса улучшена до максимума"
+				}
+			}
+			moneyTablo.innerText=`Денег: ${money}`
+		}
+		upgradeChestplate.price = 3000
+		upgradeChestplate.maxPower = 300
+		upgradeChestplate.tabloObject = document.getElementById("infoChestplate")
+		upgradeChestplate.buttonObject = document.getElementById("upgradeChestplate")
+		upgradeChestplate.buttonObject.innerText = `Купить кирасу за ${upgradeChestplate.price}`
+		function getAchivmentForAllGold(number) {
+			getAchivmentForAllGold.gold+=number
+			getAchivmentForAllGold.now+=number
+			if (getAchivmentForAllGold.bonus<getAchivmentForAllGold.maxBonus) {
+				getAchivmentForAllGold.barObject.value = getAchivmentForAllGold.now
+				while (getAchivmentForAllGold.now>=getAchivmentForAllGold.needs) {
+					getAchivmentForAllGold.now-=getAchivmentForAllGold.needs
+					getAchivmentForAllGold.needs = getAchivmentForAllGold.needs*2
+					getAchivmentForAllGold.barObject.max = getAchivmentForAllGold.needs
+					getAchivmentForAllGold.bonus+=6
+				}
+				getAchivmentForAllGold.barObject.value = getAchivmentForAllGold.now
+			}
+			if (getAchivmentForAllGold.bonus>=getAchivmentForAllGold.maxBonus) {
+				getAchivmentForAllGold.barObject.value = 1
+				getAchivmentForAllGold.barObject.max = 1
+				getAchivmentForAllGold.bonus = getAchivmentForAllGold.maxBonus
+			}
+			getAchivmentForAllGold.tabloObject.innerText = `Общее число собранных монет: ${getAchivmentForAllGold.gold.toFixed(2)}`;
+		}
+		getAchivmentForAllGold.now = 0
+		getAchivmentForAllGold.maxBonus = 30
+		getAchivmentForAllGold.gold = getAchivmentForAllGold.now
+		getAchivmentForAllGold.needs = 5000
+		getAchivmentForAllGold.bonus = 0
+		getAchivmentForAllGold.barObject = document.getElementById("progressAllGold");
+		getAchivmentForAllGold.barObject.max=getAchivmentForAllGold.needs;
+		getAchivmentForAllGold.tabloObject = document.getElementById("countGold");
+		function getDust() {
+			var result = Math.ceil(Math.random()*(2+upgradeStarDustPrice.addingStarDustForAhren))
+			player.items.starDust+= result
+			getDust.resultsMine.innerText = String(result)
+			getAchivmentForClicks(1.05)
+			getDust.updateCount()
+		}
+		getDust.updateCount = function() {
+			getDust.tabloObject.innerText = String(player.items.starDust)
+		}
+		getDust.resultsMine = document.getElementById("mineDustResults")
+		getDust.tabloObject = document.getElementById("countStarDust")
+		function sellItem(string) {
+			switch (string) {
+				case "starDust":
+					if (player.items.starDust>0) {
+						getSomeMoney(upgradeStarDustPrice.priceStarDust)
+						player.items.starDust-=1
+						getDust.updateCount()
+					}
+					break;
+				case "dragonHeart":
+					if (player.items.dragonHeart>0) {
+						getSomeMoney(100)
+						player.items.dragonHeart-=1
+						getDust.updateCount()
+					}
+					break;
+			}
+		}
+		function craftItem(item, recipe) {
+			if (Object.entries(recipe).map(elem=>player.items[elem[0]]>=elem[1]).every(el=>el===true)) {
+				Object.entries(recipe).forEach(el=>{
+					player.items[el[0]]-=el[1]
+				})
+				player.countItems++
+				player.items[item]++
+			}
+			updateCountItems()
+			updateBuffsEatenItems()
+			updateInventory()
+		}
+		function upgradeStarDustPrice() {
+			if (upgradeStarDustPrice.now<upgradeStarDustPrice.max) {
+				if (money>=upgradeStarDustPrice.price) {
+					upgradeStarDustPrice.now++
+					upgradeStarDustPrice.addingStarDustForAhren = Math.floor(1+upgradeStarDustPrice.now/50)
+					money-=upgradeStarDustPrice.price
+					moneyTablo.innerText=`Денег: ${money}`
+					upgradeStarDustPrice.updatePrice()
+					upgradeStarDustPrice.priceStarDust += 2
+					upgradeStarDustPrice.infoTablo.innerText = `Уровень: ${upgradeStarDustPrice.now}/${upgradeStarDustPrice.max}\nЦена пивной пыли: ${upgradeStarDustPrice.priceStarDust}\nДоп.пыль за Ахренологию: ${upgradeStarDustPrice.addingStarDustForAhren}`
+				}
+			}
+			if (upgradeStarDustPrice.now>=upgradeStarDustPrice.max) {
+				upgradeStarDustPrice.buttonObject.innerText = "Макс.уровень"
+			}
+		}
+		upgradeStarDustPrice.priceStarDust = 1
+		upgradeStarDustPrice.addingStarDustForAhren = 0
+		upgradeStarDustPrice.now=0
+		upgradeStarDustPrice.max=100
+		upgradeStarDustPrice.price = 5000
+		upgradeStarDustPrice.infoTablo = document.getElementById("infoUpgradePriceStarDust")
+		upgradeStarDustPrice.buttonObject = document.getElementById("upgradePriceStarDust")
+		upgradeStarDustPrice.updatePrice = function() {
+			upgradeStarDustPrice.price = Math.floor(1000+15000*((upgradeStarDustPrice.now/upgradeStarDustPrice.max)))
+			upgradeStarDustPrice.buttonObject.innerText = `Улучшить за ${upgradeStarDustPrice.price}`
+		}
+		upgradeStarDustPrice.buttonObject.innerText = `Купить за ${upgradeStarDustPrice.price}`
+		updateInventory()
+		updateCountItems()
+	</script>
+</html>
